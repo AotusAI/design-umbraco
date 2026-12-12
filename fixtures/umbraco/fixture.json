@@ -14,5 +14,17 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "Acme.csproj": "<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <ItemGroup>\n    <PackageReference Include=\"Umbraco.Cms\" Version=\"15.0.0\" />\n  </ItemGroup>\n</Project>\n",
+    "Views/Home.cshtml": "@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage\n<main class=\"home\">@Model.Value(\"title\")</main>\n",
+    "Views/Partials/nav.cshtml": "<nav class=\"nav\">Umbraco nav</nav>\n",
+    "appsettings.json": "{ \"Umbraco\": {} }\n"
+  },
+  "production": {
+    "publish/wwwroot/css/site.css": ".home{padding:2rem}\n"
+  },
+  "rendered": {
+    "index.html": "<body><nav id=\"nav\" data-aotus-src=\"Views/Partials/nav.cshtml:1:1\" class=\"nav\">Umbraco nav</nav><main id=\"home\" data-aotus-src=\"Views/Home.cshtml:1:1\" class=\"home\">Welcome</main></body>\n"
+  }
 }
