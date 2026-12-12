@@ -1,0 +1,120 @@
+{
+  "id": "umbraco",
+  "name": "Umbraco",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "aspnet-razor",
+    "blazor",
+    "html-tailwind"
+  ],
+  "description": "Umbraco CMS 13 to 15 sites with Razor views.",
+  "detect": {
+    "files": [
+      "Views/**/*.cshtml",
+      "appsettings.json",
+      "**/*.csproj"
+    ],
+    "dotnet": [
+      "Umbraco.Cms",
+      "Umbraco.Cms.Web.Website"
+    ],
+    "weights": {
+      "file": 0.15,
+      "dep": 0.7
+    }
+  },
+  "devServer": {
+    "command": "dotnet watch run",
+    "url": "http://localhost:5000",
+    "timeoutSec": 240,
+    "env": {
+      "ASPNETCORE_ENVIRONMENT": "Development",
+      "ASPNETCORE_URLS": "http://localhost:5000"
+    }
+  },
+  "mapping": [
+    {
+      "kind": "build-plugin",
+      "plugin": "aotus-source-razor",
+      "attribute": "data-aotus-src"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "Views/Partials/**/*.cshtml",
+      "Views/Partials/blocklist/Components/**/*.cshtml",
+      "Views/Components/**/*.cshtml"
+    ],
+    "exclude": [],
+    "kind": "umbraco-partial"
+  },
+  "styling": [
+    {
+      "glob": "*.cshtml",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "wwwroot/css/site.css"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "razor-aotus-source",
+      "description": "ASP.NET Core Razor tag helper that adds data-aotus-src=\"view:line:1\" to the root element of each project view.",
+      "files": [
+        "AotusSourceTagHelper.cs"
+      ],
+      "install": "razor-tag-helper",
+      "devGuard": "IWebHostEnvironment.IsDevelopment()"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "dotnet publish -c Release -o publish"
+    ],
+    "outputGlobs": [
+      "publish/wwwroot/**/*.{html,js,css}"
+    ],
+    "forbidden": [
+      "AotusSourceTagHelper"
+    ]
+  },
+  "promote": {
+    "routeFile": "Views/{name}.cshtml",
+    "indexFile": "Views/Home.cshtml",
+    "componentFile": "Views/Partials/{name}.cshtml",
+    "assetDir": "wwwroot/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "wwwroot/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "wwwroot/css/fonts.css",
+    "motion": "css",
+    "rules": "Write a template for a content type (inherit UmbracoViewPage) and tell the user to assign it in the backoffice. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "umbraco/**",
+      "message": "Umbraco runtime files are never edited."
+    },
+    {
+      "glob": "bin/**",
+      "message": "Build output is generated."
+    },
+    {
+      "glob": "obj/**",
+      "message": "Build output is generated."
+    },
+    {
+      "glob": "App_Plugins/**",
+      "message": "Packages are never edited."
+    }
+  ],
+  "editRulesFile": "skills/umbraco-design/SKILL.md"
+}
